@@ -1,0 +1,81 @@
+<?php
+include "config.php";
+
+$sql = "SELECT * FROM irannews ORDER BY id DESC";
+$stmt = $pdo->query($sql);
+$newsList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>خبر امروز</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>خبر امروز</h1>
+
+    <nav>
+        <a href="index.php">صفحه اصلی</a>
+        <a href="#news">آخرین اخبار</a>
+        <a href="#about">درباره ما</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <h2>به سایت خبری ما خوش آمدید</h2>
+    <p>جدیدترین اخبار روز را دنبال کنید.</p>
+</section>
+
+<section id="news">
+
+    <h2>آخرین اخبار</h2>
+
+    <div class="news-container">
+
+        <?php foreach ($newsList as $news) { ?>
+
+            <div class="news-box">
+
+                <?php if (!empty($news["newsPhoto"])) { ?>
+                    <img
+                        src="uploads/<?php echo htmlspecialchars($news["newsPhoto"]); ?>"
+                        alt="تصویر خبر">
+                <?php } ?>
+
+                <h3>
+                    <?php echo htmlspecialchars($news["title"]); ?>
+                </h3>
+
+                <p>
+                    <?php echo htmlspecialchars($news["newsShort"]); ?>
+                </p>
+
+                <a href="fullNews.php?id=<?php echo $news["id"]; ?>">
+                    ادامه خبر
+                </a>
+
+            </div>
+
+        <?php } ?>
+
+    </div>
+
+</section>
+
+<section id="about">
+    <h2>درباره ما</h2>
+    <p>این سایت برای نمایش جدیدترین اخبار طراحی شده است.</p>
+</section>
+
+<footer>
+    <p>طراحی سایت: الناز کیانی</p>
+</footer>
+
+</body>
+</html>
