@@ -1,0 +1,11 @@
+<?php
+
+$Departments = array(
+    "IT" => array("Computer", "Network", "Software"),
+    "Sales" => array("Manager", "Seller", "Customer"),
+    "Support" => array("Technical", "Help Desk", "Customer Service")
+);
+
+echo $Departments["Support"][2];
+
+?>
