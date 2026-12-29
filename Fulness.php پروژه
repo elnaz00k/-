@@ -1,0 +1,63 @@
+<?php
+
+include "config.php";
+
+$id = $_GET["id"];
+
+$sql = "SELECT * FROM irannews WHERE id = :id";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([":id" => $id]);
+
+$news = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$news) {
+    die("خبر مورد نظر پیدا نشد.");
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>متن کامل خبر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>خبر امروز</h1>
+    <a href="index.php">صفحه اصلی</a>
+</header>
+
+<div class="full-news">
+
+    <h2>
+        <?php echo htmlspecialchars($news["title"]); ?>
+    </h2>
+
+    <?php if (!empty($news["newsPhoto"])) { ?>
+
+        <img
+            src="uploads/<?php echo htmlspecialchars($news["newsPhoto"]); ?>"
+            alt="تصویر خبر">
+
+    <?php } ?>
+
+    <p>
+        <?php echo nl2br(htmlspecialchars($news["newsShort"])); ?>
+    </p>
+
+    <p>
+        <?php echo nl2br(htmlspecialchars($news["newsFull"])); ?>
+    </p>
+
+    <a href="index.php">بازگشت به صفحه اصلی</a>
+
+</div>
+
+</body>
+</html>
