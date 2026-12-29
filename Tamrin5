@@ -1,0 +1,12 @@
+<?php
+
+$product = array(
+    "id" => 101,
+    "price" => 500000,
+    "title" => "Mobile"
+);
+
+echo "Title: " . $product["title"] . "<br>";
+echo "Price: " . $product["price"];
+
+?>
