@@ -1,0 +1,15 @@
+<?php
+
+$student = array(
+    "name" => "elnaz",
+    "family" => "kiani",
+    "age" => 21,
+    "field" => "Computer"
+);
+
+echo $student["name"] . "<br>";
+echo $student["family"] . "<br>";
+echo $student["age"] . "<br>";
+echo $student["field"];
+
+?>
